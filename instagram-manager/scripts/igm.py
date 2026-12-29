@@ -20,9 +20,9 @@
   ok DIR N                              the user agreed to what post N reveals
   profile DIR SLUG PROFILE.json         hand over a new account's profile: pictures, name, bio, link, first steps
   idea DIR "text" [--app SLUG]          keep an idea for later
-  clean                                 delete leftover work folders, downloaded fonts and copied repos
+  clean [--drafts]                      delete leftovers and copied repos; unfinished posts only with --drafts (old caches go by themselves)
   uninstall --yes                       delete the picture tools"""
-import argparse, datetime, difflib, hashlib, json, os, platform, re, shutil, subprocess, sys, tarfile, tempfile, urllib.parse, urllib.request, zipfile, io
+import argparse, datetime, difflib, hashlib, json, os, platform, re, shutil, subprocess, sys, tarfile, tempfile, time, urllib.parse, urllib.request, zipfile, io
 from pathlib import Path
 sys.dont_write_bytecode = True
 import review as critic
@@ -84,9 +84,19 @@ def setup(a):
 def uninstall(a):
     if not a.yes: die(f'this deletes {HOME}; add --yes once the user agrees')
     shutil.rmtree(HOME, ignore_errors=True); print(f'deleted {HOME}. Posts and account folders were not touched.')
-def clean(_):
-    n = sum(f.stat().st_size for f in WORK.rglob('*') if f.is_file()) if WORK.exists() else 0
-    shutil.rmtree(WORK, ignore_errors=True); WORK.mkdir(parents=True, exist_ok=True); print(f'freed {n / 1e6:.0f} MB')
+def weigh(p): return sum(f.lstat().st_size for f in p.rglob('*') if f.is_file() and not f.is_symlink()) if p.is_dir() else 0
+def sweep(): # what can always be made again: runs before every command, so nothing piles up. A render in progress is less than an hour old and is left alone
+    old = lambda p: p.is_dir() and time.time() - p.stat().st_mtime > 3600
+    junk = [p for p in [ENGINE / 'node_modules/.cache', HOME / 'npm-cache', HOME / 'remotion-guide.part', HERE / 'engine/.remotion', *(WORK.glob('*/.bundle')), *(WORK.glob('*/.check')), *(WORK.glob('board-*'))] if old(p)]
+    n = sum(map(weigh, junk)); [shutil.rmtree(p, ignore_errors=True) for p in junk]
+    if n > 1e6: print(f'swept {n / 1e6:.0f} MB of old caches')
+    return n
+def clean(a): # unfinished posts are the user's work: name them, and delete them only when told to
+    n = 0; kept = []
+    for p in sorted(WORK.iterdir()) if WORK.exists() else []:
+        if (p / 'design.tsx').exists() and not p.name.startswith(('board-', 'repo-')) and not a.drafts: kept.append(f'{p.name} ({weigh(p) / 1e6:.0f} MB)')
+        elif p.is_dir(): n += weigh(p); shutil.rmtree(p, ignore_errors=True)
+    print(f'freed {n / 1e6:.0f} MB' + (f'\nkept unfinished posts: {", ".join(kept)}\nonly if the user agrees: igm.py clean --drafts' if kept else ''))
 
 # ---------- account
 def load(d):
@@ -265,10 +275,10 @@ if __name__ == '__main__':
         x = s.add_parser(name); x.set_defaults(fn=fn)
         for g in args: x.add_argument(*g[0], **g[1])
     o = lambda *n, **k: (n, k)
-    c('setup', setup, o('--yes', action='store_true')); c('uninstall', uninstall, o('--yes', action='store_true')); c('clean', clean)
+    c('setup', setup, o('--yes', action='store_true')); c('uninstall', uninstall, o('--yes', action='store_true')); c('clean', clean, o('--drafts', action='store_true'))
     c('account', account, o('dir'), o('--set', nargs='+'), o('--learned'), o('--rule'), o('--never')); c('app', app, o('dir'), o('slug'), o('--file')); c('scan', scan, o('project'))
     c('start', start, o('dir'), o('slug'), o('--app'), o('--from', dest='design')); c('font', font, o('slug'), o('fonts', nargs='+')); c('words', words, o('dir'), o('post'), o('--slug')); c('packet', packet, o('dir'), o('slug'), o('post')); c('review', review, o('dir'), o('slug'), o('post'), o('report'))
     c('frames', frames, o('video'), o('out'), o('--every', type=lambda v: min(1.0, float(v)), default=.5), o('--from', dest='start', type=float), o('--to', dest='end', type=float)); c('finish', finish, o('dir'), o('slug'), o('post'))
     c('when', when, o('dir'), o('n', type=int), o('at')); c('ok', ok, o('dir'), o('n', type=int)); c('profile', profile, o('dir'), o('slug'), o('profile'))
     c('posted', posted, o('dir'), o('n', type=int), o('--on'), o('--results')); c('idea', idea, o('dir'), o('text'), o('--app'))
-    a = P.parse_args(); a.fn(a)
+    a = P.parse_args(); sweep(); a.fn(a)

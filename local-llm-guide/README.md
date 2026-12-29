@@ -1,22 +1,52 @@
+<img src="images/banner.jpg" alt="AI on your own Mac: a coding model in your terminal. Free, private, works offline." width="100%">
+
 # Local AI coding on a Mac
 
-Two guides for running a coding model on your own Mac with [oMLX](https://github.com/jundot/omlx) and using it from the terminal. They are written for a 16 GB M5 MacBook Air, with the models stored on an external drive.
+Run a coding model on a **16 GB Mac** with [oMLX](https://github.com/jundot/omlx) and use it from the terminal.
 
-1. **[Setup guide](oMLX-Local-Coding-Guide.md):** what fits in 16 GB, installing oMLX, preparing the drive, downloading Qwen3.5 9B, the exact settings, OpenCode, Claude Code, fixes and uninstalling.
-2. **[Usage guide](Local-AI-Usage-Guide.md):** starting a session, making a first change, shortcuts, prompts to copy, and using Claude skills with a local model.
+| Start here | Then |
+|---|---|
+| 🛠️ **[Setup guide](oMLX-Local-Coding-Guide.md)** | 💻 **[Usage guide](Local-AI-Usage-Guide.md)** |
+| Install it, download the model, copy the settings | First change, shortcuts, prompts, Claude skills |
+
+## What fits
+
+<img src="images/fits.jpg" alt="Drawn to scale: Qwen4 35B at 32 GB and Qwen3-Coder 30B at 17 GB are larger than the 16 GB of memory. Qwen3.5 9B at 6 GB fits." width="100%">
+
+## How it works
+
+```mermaid
+flowchart LR
+    A("⌨️ Terminal:<br/>OpenCode or Claude Code") <--> B("⚙️ oMLX") <--> C("🧠 Qwen3.5 9B")
+    subgraph Your Mac
+    A
+    B
+    C
+    end
+```
+
+## What it's good at
+
+| ✅ Small jobs | ❌ Big jobs |
+|---|---|
+| Fix one function | Build a whole app |
+| Explain an error | Change dozens of files |
+| Write a short script | Replace a large cloud model |
 
 ## What you need
 
 - A Mac with Apple silicon, 16 GB of memory and macOS 15 or later
 - About 50 GB free, on the Mac or an external drive
-- An internet connection for the setup; the model runs offline afterwards
+- Internet for the setup; the model runs offline afterwards
 
-Without an external drive, keep oMLX's default folders and skip section 4 of the setup guide and the drive checks.
+> [!NOTE]
+> The commands and settings were checked against official docs and source code in December 2026, but the full setup has not been tested from start to finish. Each step has its own check.
 
-## Before you start
+<details>
+<summary><b>No external drive?</b></summary>
 
-- The commands and settings were checked against official docs and source code in December 2026, but the full setup has not been tested from start to finish. Each step has its own check.
-- These tools change quickly. If a screen looks different, check the tool's own documentation.
-- A 9B model is good for small, focused edits. It does not replace a large cloud model.
+The guides are written for a 16 GB M5 MacBook Air with the models on an external drive. Without one, keep oMLX's default folders and skip section 4 of the setup guide and the drive checks.
 
-You may use and share these guides, but please don't publish modified versions. See [LICENSE](../LICENSE).
+</details>
+
+<sub>Free to use and share. Please don't publish modified versions: [LICENSE](../LICENSE).</sub>

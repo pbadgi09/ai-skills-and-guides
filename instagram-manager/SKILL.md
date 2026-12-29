@@ -74,7 +74,7 @@ The user asked for this critic, so starting that agent needs no further permissi
 ## 8. Hand over
 `igm.py finish DIR SLUG post.json` refuses anything that has not passed. It creates the dated post folder, updates the history and `what to post next.txt`, and deletes the work folder with its fonts and copies.
 
-If something is left over (a stopped run, a cloned repository), `igm.py clean` removes it. Storage matters to the user: keep results, not materials.
+Cleaning is automatic: every render removes its own cache and temporary files, and every `igm.py` command sweeps old ones. After the last post of a run, also run `igm.py clean` for leftovers such as cloned repositories. It keeps unfinished posts and names them; `--drafts` deletes those too, so use it only when the user agrees. Then check `du -sh ~/.instagram-manager`: about 1 GB is normal, and if it is much more, find out why and tell the user. Storage matters to them: keep results, not materials.
 
 Finish with: what was made, one line on why, the critic's score and number of rounds, when to post it, anything waiting for their OK, and what you want back (usually Insights after about a week). Open the account folder for them. Keep it short; the folder explains itself.
 

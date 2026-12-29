@@ -11,6 +11,9 @@ const opt = (n, d) => { const i = process.argv.indexOf(n); return i < 0 ? d : Nu
 const here = path.dirname(fileURLToPath(import.meta.url)), [cmd, target, ...rest] = process.argv.slice(2);
 if (!cmd || !target) { console.log('usage: render.mjs sheet|frames|final WORK  |  board OUT.jpg FILES'); process.exit(2); }
 let work = path.resolve(target); const files = cmd === 'board' ? rest.map((f) => path.resolve(f)) : [], outFile = path.resolve(target);
+// Everything a run makes besides `out` is thrown away again, also when it fails or is stopped. Webpack's cache alone once grew to 48 GB, a new 278 MB copy per render.
+const sweep = () => { for (const d of [path.join(here, 'node_modules/.cache'), ...(cmd === 'board' ? [work] : ['.bundle', '.check'].map((x) => path.join(work, x)))]) try { fs.rmSync(d, {recursive: true, force: true}); } catch {} };
+process.on('exit', sweep); for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(s, () => process.exit(1));
 process.chdir(here); // Remotion keeps its browser in the folder it is run from: this must never be the user's project
 
 if (cmd === 'board') { // a throwaway design that only lays pictures out
@@ -26,7 +29,7 @@ fs.writeFileSync(entry, `import {registerRoot} from 'remotion'; import {root} fr
 const out = path.join(work, 'out'); fs.mkdirSync(out, {recursive: true}); fs.mkdirSync(path.join(work, 'public'), {recursive: true});
 
 await ensureBrowser({logLevel: 'error'});
-const serveUrl = await bundle({entryPoint: entry, publicDir: path.join(work, 'public'), outDir: path.join(work, '.bundle'), enableCaching: true});
+const serveUrl = await bundle({entryPoint: entry, publicDir: path.join(work, 'public'), outDir: path.join(work, '.bundle'), enableCaching: false});
 const browser = await openBrowser('chrome', {logLevel: 'error'});
 const audits = [], onBrowserLog = (l) => { if (process.env.IGM_LOG) console.log(l.type, l.text.slice(0, 400)); if (l.text.startsWith('AUDIT')) audits.push(JSON.parse(l.text.slice(5))); else if (l.type === 'error') console.log('page error:', l.text.slice(0, 300)); };
 const common = {serveUrl, puppeteerInstance: browser, onBrowserLog, logLevel: 'error', timeoutInMilliseconds: 25000};

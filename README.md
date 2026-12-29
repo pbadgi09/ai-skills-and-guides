@@ -1,14 +1,18 @@
 # AI skills and guides
 
-Skills for Claude Code, and guides for working with AI on a Mac.
+Free to use. Pick one:
 
-| Folder | What it is |
-|---|---|
-| [game-studio](game-studio/) | A skill that takes a short idea to a finished game for iPhone, iPad, Mac or the web |
-| [instagram-manager](instagram-manager/) | A skill that plans and designs Instagram posts and Reels for your apps |
-| [local-llm-guide](local-llm-guide/) | How to run a coding model on a 16 GB Mac with oMLX and use it from the terminal |
+<a href="game-studio/"><img src="game-studio/images/banner.jpg" alt="Game Studio: from one sentence to a finished game" width="100%"></a>
 
-Each folder has its own README with setup steps.
+**[Game Studio](game-studio/)** · Claude Code skill · Describe a game, pick a look, approve the pictures, play it.
+
+<a href="instagram-manager/"><img src="instagram-manager/images/banner.jpg" alt="Instagram Manager: makes the post, then a critic takes it apart" width="100%"></a>
+
+**[Instagram Manager](instagram-manager/)** · Claude Code skill · Carousels and Reels for the apps you make.
+
+<a href="local-llm-guide/"><img src="local-llm-guide/images/banner.jpg" alt="AI on your own Mac: a coding model in your terminal" width="100%"></a>
+
+**[Local AI on a Mac](local-llm-guide/)** · Guide · Run a coding model on a 16 GB Mac, offline.
 
 ## Get everything
 
@@ -18,6 +22,10 @@ git clone https://github.com/pbadgi09/ai-skills-and-guides.git
 
 ## Using this work
 
-Anyone may download, use and share these files, including for commercial work, with credit to [pbadgi09](https://github.com/pbadgi09). Please don't publish modified versions. The full terms are in [LICENSE](LICENSE) (Creative Commons Attribution-NoDerivatives 4.0). What you make with the skills is yours.
+| You may | Please don't |
+|---|---|
+| ✅ Download and use it, also for paid work | ❌ Publish modified versions |
+| ✅ Share it, with credit to [pbadgi09](https://github.com/pbadgi09) | |
+| ✅ Keep everything you make with it | |
 
-These are personal projects, not official Anthropic, Instagram or oMLX products.
+Full terms: [LICENSE](LICENSE) (Creative Commons Attribution-NoDerivatives 4.0). These are personal projects, not official Anthropic, Instagram or oMLX products.

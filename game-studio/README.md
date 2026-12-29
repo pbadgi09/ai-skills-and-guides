@@ -1,29 +1,33 @@
+<img src="images/banner.jpg" alt="Game Studio: from one sentence to a finished game" width="100%">
+
 # Game Studio
 
-A Claude Code skill that takes a game from a short idea to a reviewed build for iPhone, iPad, Mac or the web.
+A Claude Code skill that makes games for **iPhone, iPad, Mac and the web**.
 
-You describe the game, then pick a platform and an art style. Claude does the rest, and you look twice: at the pictures before any game code is written, and at the finished game.
+```text
+/game-studio a cosy surfing game with a cat, iPhone, pixel art
+```
 
 ## How it works
 
-1. **Ask:** two short rounds of questions at most.
-2. **Bible:** one page that defines the game, its look and its rules.
-3. **Renders:** characters, places and screens. Two critic agents must score every category 9/10 or higher, then you approve them.
-4. **Build:** the game itself, starting with tested rules.
-5. **Play and review:** bots and a play agent must reach 9.5/10, and both critics 9/10.
-6. **Hand over:** the finished game, honest scores and a cleanup.
+```mermaid
+flowchart LR
+    A("💬 Your idea") --> B("🎨 Pictures") --> C{"You: yes?"}
+    C -- "not yet" --> B
+    C -- yes --> D("🛠️ Game") --> E("🤖 Bots play it") --> F("🎮 You play it")
+```
 
-## Styles
+No game code is written until you approve the pictures. Before you see anything, two critics have to give it at least 9 out of 10.
 
-90s Japanese anime, pixel art, sci-fi fantasy, cel animation, retro sci-fi, comic anime, digital painting, claymation, Studio Ghibli-inspired, low poly and ASCII art.
+## Pick a look
 
-## What you need
+<img src="images/styles.jpg" alt="One sailboat scene drawn as cel animation, pixel art, ASCII art, low poly, comic anime, retro sci-fi and digital painting. Four more styles: 90s Japanese anime, sci-fi fantasy, claymation and Ghibli-inspired." width="100%">
 
-- A Mac with [Claude Code](https://claude.com/claude-code)
-- Xcode, for Apple games and the included Swift tools
-- [Blender](https://www.blender.org), for 3D models and renders
+<sub>The boat was drawn for this page to show the styles. It is not a game made with the skill.</sub>
 
 ## Install
+
+You need a Mac with [Claude Code](https://claude.com/claude-code). Add Xcode for Apple games and [Blender](https://www.blender.org) for 3D.
 
 ```bash
 git clone https://github.com/pbadgi09/ai-skills-and-guides.git
@@ -31,21 +35,17 @@ mkdir -p ~/.claude/skills
 cp -R ai-skills-and-guides/game-studio ~/.claude/skills/
 ```
 
-Start a new Claude Code session afterwards.
+Then start a new Claude Code session.
 
-## Use
+<details>
+<summary><b>Good to know before you start</b></summary>
 
-```text
-/game-studio a cosy surfing game with a cat, iPhone, pixel art
-```
-
-To continue later, open Claude Code in the game's folder and ask it to continue. Progress is saved in `.studio`.
-
-## Good to know
-
-- Full runs use several agents and many review rounds, so they can use a lot of your Claude limit.
+- A full run uses several agents and many review rounds, so it can use a lot of your Claude limit.
+- To continue later, open Claude Code in the game's folder and ask it to continue. Progress is saved in `.studio`.
 - The scores are the critics' opinions, not a promise of sales or ratings.
 - Claude asks before it installs or downloads anything.
-- This version has no reference pictures, because the originals belong to other artists. The styles are described in words. You can add pictures you have the right to use in `assets/refs/`, named after the style, such as `pixel-art.jpg`.
+- There are no reference pictures in this version, because the originals belong to other artists. You can add pictures you have the right to use in `assets/refs/`, named after the style, such as `pixel-art.jpg`.
 
-You may use and share this skill, but please don't publish modified versions. See [LICENSE](../LICENSE).
+</details>
+
+<sub>Free to use and share. Please don't publish modified versions: [LICENSE](../LICENSE).</sub>

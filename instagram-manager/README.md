@@ -1,28 +1,41 @@
+<img src="images/banner.jpg" alt="Instagram Manager: makes the post, then a critic takes it apart" width="100%">
+
 # Instagram Manager
 
-A Claude Code skill that plans, designs and writes Instagram posts for apps, games and other things you make.
+A Claude Code skill that turns your screenshots into **finished carousels and Reels**. You only upload them.
 
-Give it a handle and some screenshots. It gives you finished carousels and Reels to upload yourself.
+```text
+/instagram-manager post @yourhandle for the app in this folder
+/instagram-manager reel @yourhandle https://github.com/you/your-app
+```
 
-## What it does
+## How it works
 
-- Makes carousels and short motion-design Reels from your real screenshots
-- Writes captions, hashtags and picture descriptions
-- Sets up a new account: name, bio, profile picture and first posts
-- Makes progress posts for apps you are still building
-- Has a separate critic agent score each post until every category reaches 9/10
-- Remembers past posts, your corrections and your results
+```mermaid
+flowchart LR
+    A("📱 Screenshots") --> B("💡 Idea") --> C("🎨 Post or Reel") --> D{"🖍️ Critic: 9/10?"}
+    D -- no --> C
+    D -- yes --> E("📁 Ready to upload")
+```
 
-**It never logs in, posts, follows, likes or sends messages**, and it never asks for your password.
+<img src="images/rounds.jpg" alt="Under 9, it goes back. An example with four rounds scoring 6, 7, 8 and 9." width="100%">
 
-## What you need
+## What you get
 
-- A Mac with [Claude Code](https://claude.com/claude-code) and Python 3.9 or later
-- About 850 MB of disk space for the picture and video tools
+| | |
+|---|---|
+| 🖼️ **Carousels** | from your real screenshots |
+| 🎬 **Reels** | short motion design with sound effects |
+| ✍️ **Words** | caption, hashtags, picture descriptions |
+| 👋 **New accounts** | name, bio, profile picture, first posts |
+| 🧠 **Memory** | past posts, your corrections, your results |
 
-The skill lists these tools and asks before downloading them. They go in `~/.instagram-manager`. They include [Remotion](https://www.remotion.dev), which is free for individuals and small teams; larger companies need [a licence](https://www.remotion.dev/license).
+> [!IMPORTANT]
+> It never logs in, posts, follows, likes or sends messages, and it never asks for your password.
 
 ## Install
+
+You need a Mac with [Claude Code](https://claude.com/claude-code), Python 3.9 or later and about 1 GB of space.
 
 ```bash
 git clone https://github.com/pbadgi09/ai-skills-and-guides.git
@@ -30,27 +43,26 @@ mkdir -p ~/.claude/skills
 cp -R ai-skills-and-guides/instagram-manager ~/.claude/skills/
 ```
 
-Start a new Claude Code session afterwards.
+Then start a new Claude Code session. Finished posts land in `~/Desktop/Instagram/<brand>/`.
 
-## Use
+<details>
+<summary><b>Good to know before you start</b></summary>
 
-```text
-/instagram-manager post @yourhandle for the app in this folder
-/instagram-manager reel @yourhandle https://github.com/you/your-app
-```
+- The skill lists its picture and video tools and asks before downloading them to `~/.instagram-manager`. They include [Remotion](https://www.remotion.dev), which is free for individuals and small teams; larger companies need [a licence](https://www.remotion.dev/license).
+- It cleans up its own temporary files. Unfinished drafts are kept until you agree to delete them.
+- Check every post before you upload it, especially facts and private details in screenshots.
+- A high critic score is an opinion about quality, not a forecast of reach.
+- Reels have no music. Add a track in Instagram.
 
-Finished posts are saved in `~/Desktop/Instagram/<brand>/`, with a file that says what to post next.
+</details>
 
-## Remove the tools
+<details>
+<summary><b>Remove the tools</b></summary>
 
 ```bash
 python3 ~/.claude/skills/instagram-manager/scripts/igm.py uninstall --yes
 ```
 
-## Good to know
+</details>
 
-- Check every post before you upload it, especially facts and private details in screenshots.
-- A high critic score is an opinion about quality, not a forecast of reach.
-- Reels have sound effects but no music. Add a track in Instagram.
-
-You may use and share this skill, but please don't publish modified versions. See [LICENSE](../LICENSE).
+<sub>Free to use and share. Please don't publish modified versions: [LICENSE](../LICENSE).</sub>
