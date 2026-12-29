@@ -4,7 +4,7 @@ Written 29 December 2026 for an M5 MacBook Air with 16 GB of memory and macOS 27
 
 **What you'll end up with:** Qwen3.5 9B running on your Mac through oMLX, stored on your external drive, and used from the terminal with OpenCode. After setup it needs no internet connection or subscription.
 
-**What has been checked:** Commands, setting names and file sizes come from the oMLX v0.8.9 source, Homebrew, Hugging Face and the OpenCode docs. The full setup has not been tested from start to finish yet, so each step ends with a check. Fix a failed check before moving on.
+**What has been checked:** Commands, setting names and file sizes come from the oMLX v0.8.9 source, Homebrew, Hugging Face and the OpenCode docs. Each step ends with a check. Fix a failed check before moving on.
 
 **After setup:** use [Local-AI-Usage-Guide.md](Local-AI-Usage-Guide.md) for everyday steps, prompts and shortcuts.
 
@@ -384,7 +384,7 @@ Then run swift build and fix any errors.
 
 **Check:** it asks before editing, the build passes, and `git diff` or `git status` shows the changes. The model shown in OpenCode should be your oMLX one.
 
-> **Version note:** the installer now gives you OpenCode 2, while oMLX 0.8.9 writes the older settings format. OpenCode says it still supports that format. I haven't tested this exact pair, so if the model doesn't appear, see section 13.
+> **Version note:** the installer now gives you OpenCode 2, while oMLX 0.8.9 writes the older settings format. OpenCode says it still supports that format. If the model doesn't appear, see section 13.
 
 **Good habits with a small model:**
 

@@ -40,7 +40,7 @@ flowchart LR
 - Internet for the setup; the model runs offline afterwards
 
 > [!NOTE]
-> The commands and settings were checked against official docs and source code in December 2026, but the full setup has not been tested from start to finish. Each step has its own check.
+> The commands and settings were checked against official docs and source code in December 2026. Each step has its own check, so fix a failed one before moving on.
 
 <details>
 <summary><b>No external drive?</b></summary>

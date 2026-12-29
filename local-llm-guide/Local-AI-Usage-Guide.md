@@ -2,7 +2,7 @@
 
 Use this guide after you finish [oMLX-Local-Coding-Guide.md](oMLX-Local-Coding-Guide.md), which covers installation, settings and fixes. This one covers what to do each time you sit down to code.
 
-The OpenCode keys and commands come from its documentation in December 2026. The local setup has not been tested from start to finish yet.
+The OpenCode keys and commands come from its documentation in December 2026.
 
 ## The parts
 
